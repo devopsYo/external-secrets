@@ -1,0 +1,16 @@
+apiVersion: external-secrets.io/v1beta1
+kind: SecretStore
+metadata:
+  name: vault-backend
+spec:
+  provider:
+    vault:
+      server: "http://localhost:8200/" 
+      path: "kv/data/dev/my-app"
+      version: "v1"
+      auth:
+        kubernetes:
+          role: "my-app-role"
+          mountPath: "kubernetes"
+          serviceAccountRef:
+            name: "external-secrets"
